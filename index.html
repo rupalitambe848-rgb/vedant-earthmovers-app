@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b51220"><title>Vedant Earthmovers & Transport</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png">
+<style>
+:root{--red:#b51220;--dark:#151515;--gold:#f2c230;--bg:#f2f3f6;--line:#ddd}
+*{box-sizing:border-box}body{margin:0;font:15px Arial,sans-serif;background:var(--bg);color:#171717}
+header{background:linear-gradient(110deg,#101010,#292929);color:white;padding:12px 16px;display:flex;gap:14px;align-items:center;border-bottom:5px solid var(--red)}
+header img{width:66px;height:66px;object-fit:contain;background:#fff;border-radius:50%}header h1{font-size:20px;margin:0;color:var(--gold)}header p{margin:5px 0 0;color:#eee}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#222}
+button,.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+nav button{background:#9f101b}nav button.active{background:var(--gold);color:#171717}
+main{max-width:1200px;margin:18px auto;padding:0 14px}.panel{background:white;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 2px 9px #0000000d}
+h2{margin:0 0 14px;font-size:21px}h3{margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{background:#171717;color:white;border:1px solid var(--gold);border-radius:10px;padding:18px;text-align:left;cursor:pointer}.tile b{display:block;color:var(--gold);font-size:18px;margin-bottom:6px}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:7px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.secondary{background:#333}.gold{background:var(--gold);color:#171717}.danger{background:#7e0d16}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #ccc;padding:8px;text-align:left;font-size:13px}th{background:#f4e9e9}
+.muted{color:#666;font-size:13px}.stat{font-size:25px;font-weight:800;color:var(--red)}.hidden{display:none!important}
+#invoicePaper{max-width:850px;margin:auto;background:white;padding:24px;color:#111}
+.invtop{background:#e71936;color:#fff;padding:9px;text-align:center;font-weight:bold;font-size:22px;position:relative}
+.invtop small{position:absolute;right:10px;top:7px;font-size:11px;text-align:right}
+.brand{text-align:center;padding:12px}.brand h1{font-family:Georgia,serif;font-size:29px;margin:4px}.brand p{margin:4px}
+.invcols{display:grid;grid-template-columns:1.2fr 1fr;border:1px solid #111}.invcols>div{padding:10px;min-height:150px}
+.invtable th,.invtable td{border:1px solid #111}.invtable th{text-align:center;background:#eee}.totals{margin-left:auto;width:48%;border-collapse:collapse}.totals td{border:0;border-bottom:1px solid #ddd}.grand{background:#e71936;color:#fff;font-weight:bold}
+.footerbox{border:1px solid #111;padding:10px;margin-top:14px;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:600px){header h1{font-size:16px}.invcols{grid-template-columns:1fr}.totals{width:100%}#invoicePaper{padding:10px}.brand h1{font-size:21px}}
+@media print{body{background:#fff}header,nav,main>.no-print,.no-print{display:none!important}main{margin:0;padding:0}.panel{box-shadow:none;padding:0}#invoicePaper{max-width:none;padding:8mm}.invtop{print-color-adjust:exact;-webkit-print-color-adjust:exact}.grand{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body>
+<header><img src="logo.png" alt="Vedant logo"><div><h1>VEDANT EARTHMOVERS &amp; TRANSPORT</h1><p>Build Today... Grow Tomorrow | Business Management</p></div></header>
+<nav id="nav">
+<button class="active" data-page="home">HOME</button><button data-page="invoice">CREATE INVOICE</button><button data-page="invoices">ALL INVOICES</button><button data-page="customers">CUSTOMERS</button><button data-page="gst">GST CALCULATOR</button><button data-page="machines">MACHINES</button><button data-page="reports">REPORTS</button><button data-page="settings">SETTINGS / BACKUP</button>
+</nav>
+<main>
+<section id="home" class="page">
+<div class="panel"><h2>Business Dashboard</h2><div class="grid">
+<div class="panel"><div class="muted">Total Invoices</div><div class="stat" id="statInvoices">0</div></div>
+<div class="panel"><div class="muted">Total Billed</div><div class="stat" id="statSales">₹0.00</div></div>
+<div class="panel"><div class="muted">Customers</div><div class="stat" id="statCustomers">0</div></div>
+<div class="panel"><div class="muted">Payments Pending</div><div class="stat" id="statPending">₹0.00</div></div>
+</div></div>
+<div class="grid">
+<button class="tile" data-goto="invoice"><b>＋ Create Invoice</b>Prepare a new tax invoice</button>
+<button class="tile" data-goto="gst"><b>▦ GST Calculator</b>Calculate CGST and SGST</button>
+<button class="tile" data-goto="invoices"><b>☷ All Invoices</b>View, edit, print and share</button>
+<button class="tile" data-goto="customers"><b>♙ Customers</b>Save customer details</button>
+<button class="tile" data-goto="machines"><b>🚜 Machines</b>Keep machine information</button>
+<button class="tile" data-goto="reports"><b>▥ Reports</b>Sales and payment summary</button>
+</div>
+<div class="panel"><b>Offline mode:</b> Your records are saved on this device. Use Settings / Backup to move data between devices. Automatic cloud sync is not active in this starter version.</div>
+</section>
+
+<section id="invoice" class="page hidden">
+<div class="panel"><h2 id="invoiceFormTitle">Create Invoice</h2><input type="hidden" id="editId">
+<div class="row">
+<div><label>Invoice No.</label><input id="invNo" placeholder="e.g. 29"></div>
+<div><label>Invoice Date</label><input id="invDate" type="date"></div>
+<div><label>Work Order Date</label><input id="woDate" type="date"></div>
+</div>
+<div class="row">
+<div><label>Customer</label><select id="customerSelect"><option value="">Select customer</option></select></div>
+<div><label>Customer Name</label><input id="custName"></div>
+<div><label>Customer GST No.</label><input id="custGST"></div>
+</div>
+<label>Customer Address</label><textarea id="custAddress" rows="2"></textarea>
+<div class="row"><div><label>Site / Work Location</label><input id="site"></div><div><label>Machine</label><input id="machine" placeholder="Excavator 210"></div><div><label>Machine No.</label><input id="machineNo"></div></div>
+<div class="row"><div><label>From Date</label><input id="fromDate" type="date"></div><div><label>To Date</label><input id="toDate" type="date"></div></div>
+<div class="row"><div><label>Description</label><input id="description" value="Excavator 210 Rental Charges"></div><div><label>Quantity / Days</label><input id="qty" type="number" step="0.01" value="30"></div><div><label>Rate (₹)</label><input id="rate" type="number" step="0.01" value="6000"></div></div>
+<div class="row"><div><label>GST Rate</label><select id="gstRate"><option>0</option><option>5</option><option>12</option><option selected>18</option><option>28</option></select></div><div><label>Payment Received (₹)</label><input id="paid" type="number" step="0.01" value="0"></div></div>
+<div class="actions"><button id="saveInvoice">Save Invoice</button><button class="secondary" id="previewInvoice">Preview</button><button class="gold" id="clearInvoice">Clear Form</button></div>
+</div>
+<div class="panel hidden" id="previewPanel"><div class="actions no-print"><button onclick="window.print()">Print / Save PDF</button><button class="secondary" id="closePreview">Close Preview</button></div><div id="invoicePaper"></div></div>
+</section>
+
+<section id="invoices" class="page hidden"><div class="panel"><h2>All Invoices</h2><input id="invoiceSearch" placeholder="Search invoice number or customer..."><div style="overflow:auto"><table><thead><tr><th>No.</th><th>Date</th><th>Customer</th><th>Total</th><th>Paid</th><th>Balance</th><th>Actions</th></tr></thead><tbody id="invoiceRows"></tbody></table></div></div></section>
+<section id="customers" class="page hidden"><div class="panel"><h2>Customer Details</h2><input type="hidden" id="customerEditId"><div class="row"><div><label>Name</label><input id="newCustName"></div><div><label>Mobile</label><input id="newCustMobile"></div><div><label>GST Number</label><input id="newCustGST"></div></div><label>Address</label><textarea id="newCustAddress"></textarea><div class="actions"><button id="saveCustomer">Save Customer</button><button class="secondary" id="resetCustomer">Clear</button></div><div style="overflow:auto"><table><thead><tr><th>Name</th><th>Mobile</th><th>GST No.</th><th>Address</th><th>Actions</th></tr></thead><tbody id="customerRows"></tbody></table></div></div></section>
+<section id="gst" class="page hidden"><div class="panel"><h2>GST Calculator</h2><div class="row"><div><label>Taxable Amount (₹)</label><input id="gstAmount" type="number" value="100000"></div><div><label>GST Rate (%)</label><select id="gstCalcRate"><option>5</option><option>12</option><option selected>18</option><option>28</option></select></div></div><div class="grid" style="margin-top:15px"><div class="panel"><div class="muted">CGST</div><div class="stat" id="cgstOut">₹9,000.00</div></div><div class="panel"><div class="muted">SGST</div><div class="stat" id="sgstOut">₹9,000.00</div></div><div class="panel"><div class="muted">Grand Total</div><div class="stat" id="gstTotalOut">₹1,18,000.00</div></div></div><button id="calcGST">Calculate</button></div></section>
+<section id="machines" class="page hidden"><div class="panel"><h2>Machine Register</h2><div class="row"><div><label>Machine Name</label><input id="machName" placeholder="Excavator 210"></div><div><label>Machine Number</label><input id="machNo"></div><div><label>Driver Name</label><input id="driverName"></div></div><div class="actions"><button id="saveMachine">Save Machine</button></div><div style="overflow:auto"><table><thead><tr><th>Machine</th><th>Number</th><th>Driver</th><th>Action</th></tr></thead><tbody id="machineRows"></tbody></table></div></div></section>
+<section id="reports" class="page hidden"><div class="panel"><h2>Reports</h2><div class="grid"><div><div class="muted">Total Taxable Amount</div><div class="stat" id="repTaxable">₹0</div></div><div><div class="muted">GST Collected on Invoices</div><div class="stat" id="repGST">₹0</div></div><div><div class="muted">Received</div><div class="stat" id="repPaid">₹0</div></div><div><div class="muted">Outstanding</div><div class="stat" id="repBalance">₹0</div></div></div></div></section>
+<section id="settings" class="page hidden"><div class="panel"><h2>Business Details &amp; Backup</h2><p class="muted">Update these details if required. The sample values are taken from your uploaded invoice.</p>
+<div class="row"><div><label>Business Name</label><input id="bizName" value="VEDANT EARTHMOVERS & TRANSPORTS"></div><div><label>Phone</label><input id="bizPhone" value="9823103350 / 9763583030"></div><div><label>PAN</label><input id="bizPAN" value="BBZPT2927E"></div><div><label>GSTIN</label><input id="bizGST" value="27BBZPT2927E1Z0"></div></div>
+<label>Business Address</label><textarea id="bizAddress">Gut no:-26 sub health centre chittepinpalgoan chh. sambhajinagar 4310070</textarea>
+<div class="row"><div><label>Account Name</label><input id="bankName" value="VEDANT EARTHMOVERS & TRANSPORTS"></div><div><label>Account Number</label><input id="bankNo" value="80090877319"></div><div><label>Bank</label><input id="bank" value="MAHARASHTRA GRAMIN BANK"></div><div><label>IFSC</label><input id="ifsc" value="MAHG0005118"></div></div>
+<div class="actions"><button id="saveSettings">Save Business Details</button><button class="gold" id="exportData">Export Backup (JSON)</button><label class="btn secondary" style="display:inline-block">Import Backup<input type="file" id="importData" accept=".json,application/json" style="display:none"></label></div>
+<p class="muted">No login is used. Data is stored locally in this browser on this device. Export a backup regularly. For automatic online sync across devices, a secure shared cloud database still needs to be connected.</p>
+</div></section>
+</main>
+<script src="app.js"></script>
+</body></html>
